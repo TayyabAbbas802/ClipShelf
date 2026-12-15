@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.clipshelf.mac</string>
+<key>CFBundleExecutable</key><string>ClipShelf</string>
+<key>CFBundleIconFile</key><string>ClipShelf.icns</string>
+<key>CFBundleName</key><string>ClipShelf</string>
+<key>CFBundleVersion</key><string>20</string>
+<key>CFBundleShortVersionString</key><string>0.20</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>LSUIElement</key><true/>
+<key>NSAudioCaptureUsageDescription</key><string>Capture WhatsApp playback when you start a voice note recording.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Transcribe the audio you choose. Online recognition sends audio to Apple only when you opt in.</string>
+</dict></plist>

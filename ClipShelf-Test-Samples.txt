@@ -1,0 +1,41 @@
+ClipShelf 0.14 • TextEdit test samples
+
+Select one example at a time and press Command-C. Pause briefly between copies.
+Use a separate blank TextEdit document for pasting.
+
+PASTE QUEUE • Copy each line separately
+Alex Demo
+alex@example.com
+Lahore
+
+SCREENSHOT SEARCH • Press Control-Shift-Command-4 and drag around the next line
+ORCHID DELIVERY • Blue parcel at Gate Seven
+
+RELATED SEARCH • Copy the sentence, then search for “car repair”
+The mechanic fixed my automobile at the garage.
+
+SNIPPET • Save with Command-N inside ClipShelf
+Review completed on {{date}} at {{time}}.
+
+LINK CLEANUP
+https://example.com/order?id=42&utm_source=demo&fbclid=sample
+
+FORMAT JSON
+{"project":"Orchid","tasks":["Design","Test"],"ready":true}
+
+REMOVE DUPLICATES AND SORT • Select all three lines at once
+Banana
+Apple
+Banana
+
+BASE64 • Decode to Hello
+SGVsbG8=
+
+PRIVACY • Fictional example only. Copy this line alone.
+Your verification code is 482913
+
+DELETE AND RESTORE
+Temporary Orchid test clip
+
+PAUSE OR EXCLUSIONS
+This example should stay out of history.

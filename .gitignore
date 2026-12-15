@@ -1,0 +1,23 @@
+.build/
+dist/
+.DS_Store
+.agy-reindex
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+*.clipshelf
+*.opus
+*.ogg
+*.wav
+*.m4a
+*.mp3
+*.bin
+*.zip
+*.app/
+# Keep only the reviewed sample-data previews in the project root.
+/*.png
+!/PreviewLight.png
+!/PreviewDark.png
+!/VoiceNotePreview.png
