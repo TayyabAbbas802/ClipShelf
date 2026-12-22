@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://github.com/TayyabAbbas802/Mac-Clip/releases/download/v0.27/Mac-Clip-0.27-universal.dmg"><img src="docs/download.svg" width="334" alt="Download Mac Clip 0.27 for Mac, universal DMG"></a>
 </p>
-<p align="center"><strong>macOS 13+</strong> &nbsp; · &nbsp; Intel and Apple silicon &nbsp; · &nbsp; <a href="https://github.com/TayyabAbbas802/Mac-Clip/releases/tag/v0.27">Release notes</a> &nbsp; · &nbsp; <a href="docs/Guide.md">User guide</a></p>
+<p align="center"><strong>macOS 13+</strong> &nbsp; · &nbsp; Intel and Apple silicon &nbsp; · &nbsp; <a href="https://github.com/TayyabAbbas802/Mac-Clip/releases/tag/v0.27">Release notes</a> &nbsp; · &nbsp; <a href="docs/Guide.md">User guide</a> &nbsp; · &nbsp; <a href="LICENSE">MIT License</a></p>
 
 <p align="center">
   <picture>
