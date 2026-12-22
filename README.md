@@ -4,9 +4,9 @@
 <h1 align="center">Mac Clip</h1>
 <p align="center">Find what you copied earlier. Paste several clips in order. Keep your history on your Mac.</p>
 <p align="center">
-  <a href="https://github.com/TayyabAbbas802/ClipShelf/releases/download/v0.27/Mac-Clip-0.27-universal.dmg"><img src="docs/download.svg" width="334" alt="Download Mac Clip 0.27 for Mac, universal DMG"></a>
+  <a href="https://github.com/TayyabAbbas802/Mac-Clip/releases/download/v0.27/Mac-Clip-0.27-universal.dmg"><img src="docs/download.svg" width="334" alt="Download Mac Clip 0.27 for Mac, universal DMG"></a>
 </p>
-<p align="center"><strong>macOS 13+</strong> &nbsp; · &nbsp; Intel and Apple silicon &nbsp; · &nbsp; <a href="https://github.com/TayyabAbbas802/ClipShelf/releases/tag/v0.27">Release notes</a> &nbsp; · &nbsp; <a href="docs/Guide.md">User guide</a></p>
+<p align="center"><strong>macOS 13+</strong> &nbsp; · &nbsp; Intel and Apple silicon &nbsp; · &nbsp; <a href="https://github.com/TayyabAbbas802/Mac-Clip/releases/tag/v0.27">Release notes</a> &nbsp; · &nbsp; <a href="docs/Guide.md">User guide</a></p>
 
 <p align="center">
   <picture>
@@ -17,7 +17,7 @@
 
 ## Get started
 
-1. [Download Mac Clip 0.27](https://github.com/TayyabAbbas802/ClipShelf/releases/download/v0.27/Mac-Clip-0.27-universal.dmg). The same disk image works on Intel and M-series Macs.
+1. [Download Mac Clip 0.27](https://github.com/TayyabAbbas802/Mac-Clip/releases/download/v0.27/Mac-Clip-0.27-universal.dmg). The same disk image works on Intel and M-series Macs.
 2. Open the DMG, drag **Mac Clip** into **Applications**, then launch it from there. Look for the clipboard in your menu bar.
 3. Copy two different items. Press **⇧⌘V** to open **All**, select the first item and press **Return**. Switch to your destination and paste with **⌘V**.
 
@@ -30,10 +30,10 @@
 Run this on your Mac to start the download in your default browser. Then follow steps 2 and 3 above.
 
 ```sh
-open 'https://github.com/TayyabAbbas802/ClipShelf/releases/download/v0.27/Mac-Clip-0.27-universal.dmg'
+open 'https://github.com/TayyabAbbas802/Mac-Clip/releases/download/v0.27/Mac-Clip-0.27-universal.dmg'
 ```
 
-To verify the file, compare the output below with the [published SHA-256 checksum](https://github.com/TayyabAbbas802/ClipShelf/releases/download/v0.27/Mac-Clip-0.27-universal.dmg.sha256). Adjust the path if your browser saved it elsewhere.
+To verify the file, compare the output below with the [published SHA-256 checksum](https://github.com/TayyabAbbas802/Mac-Clip/releases/download/v0.27/Mac-Clip-0.27-universal.dmg.sha256). Adjust the path if your browser saved it elsewhere.
 
 ```sh
 shasum -a 256 "$HOME/Downloads/Mac-Clip-0.27-universal.dmg"
@@ -107,4 +107,4 @@ History stays in a local, **unencrypted SQLite database**. Mac Clip has no cloud
 - **Choose when to clear unpinned history** in Settings. Options include every 24 hours, every 7 days, every month or never.
 - **Export a password-protected backup** from Settings → Backup. Deselect **Export pinned clips only** to include unpinned history.
 
-[Storage and privacy](docs/Guide.md#storage-and-privacy) · [Troubleshooting](docs/Guide.md#optional-access-and-troubleshooting) · [Build from source](docs/Guide.md#build-from-source) · [Report an issue](https://github.com/TayyabAbbas802/ClipShelf/issues)
+[Storage and privacy](docs/Guide.md#storage-and-privacy) · [Troubleshooting](docs/Guide.md#optional-access-and-troubleshooting) · [Build from source](docs/Guide.md#build-from-source) · [Report an issue](https://github.com/TayyabAbbas802/Mac-Clip/issues)

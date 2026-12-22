@@ -13,7 +13,7 @@ Mac Clip 0.27 requires **macOS 13 Ventura or later**. Open **Apple menu → Abou
 
 Both Macs use the same download. macOS selects the native executable. Clipboard history needs no developer tools, account, Rosetta or speech model. The older arm64-only installer does not run on Intel.
 
-1. [Download the universal DMG](https://github.com/TayyabAbbas802/ClipShelf/releases/download/v0.27/Mac-Clip-0.27-universal.dmg). If you received only the project source, see [Build from source](#build-from-source).
+1. [Download the universal DMG](https://github.com/TayyabAbbas802/Mac-Clip/releases/download/v0.27/Mac-Clip-0.27-universal.dmg). If you received only the project source, see [Build from source](#build-from-source).
 2. Updating an older copy? Save any unfinished edits or recordings. In **Settings → Backup**, deselect **Export pinned clips only** to include unpinned history, enter a password of at least 10 characters and click **Export**. Keep the password. Check the cleanup schedule because overdue cleanup runs on launch. Choose **… → Quit Mac Clip** in the old app.
 3. Open the DMG and drag **Mac Clip** to **Applications**. If you received the universal ZIP, double-click to extract it and move the app to **Applications**. Replace the older Mac Clip app if prompted. Eject the mounted disk.
 4. Open **Finder → Applications → Mac Clip**. This build is locally signed and unnotarized. If macOS blocks it, verify the source before proceeding. On a managed Mac ask your administrator. Leave system security protections enabled.
