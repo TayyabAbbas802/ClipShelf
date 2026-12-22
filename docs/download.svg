@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="334" height="56" viewBox="0 0 334 56" role="img" aria-label="Download for Mac · Universal DMG">
+  <rect width="334" height="56" rx="28" fill="#0064d6"/>
+  <path d="M32 17v15m-6-6 6 6 6-6m-16 7v3q0 3 3 3h14q3 0 3-3v-3" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="55" y="34" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="white">Download for Mac</text>
+  <path d="M212 18v20" stroke="white" opacity=".45"/>
+  <text x="225" y="33" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="white">DMG · 7.9 MB</text>
+</svg>

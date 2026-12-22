@@ -1,133 +1,110 @@
-# Mac Clip
+<p align="center">
+  <img src="docs/mac-clip.png" width="108" alt="Mac Clip app icon">
+</p>
+<h1 align="center">Mac Clip</h1>
+<p align="center">Find what you copied earlier. Paste several clips in order. Keep your history on your Mac.</p>
+<p align="center">
+  <a href="https://github.com/TayyabAbbas802/ClipShelf/releases/download/v0.27/Mac-Clip-0.27-universal.dmg"><img src="docs/download.svg" width="334" alt="Download Mac Clip 0.27 for Mac, universal DMG"></a>
+</p>
+<p align="center"><strong>macOS 13+</strong> &nbsp; · &nbsp; Intel and Apple silicon &nbsp; · &nbsp; <a href="https://github.com/TayyabAbbas802/ClipShelf/releases/tag/v0.27">Release notes</a> &nbsp; · &nbsp; <a href="docs/Guide.md">User guide</a></p>
 
-Mac Clip keeps a searchable clipboard history on your Mac. Open it with **⇧⌘V** (Shift–Command–V) or click the clipboard in the menu bar. **All** shows clips from every app together, newest first.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="PreviewDark.png">
+    <img src="PreviewLight.png" width="840" alt="All shows clips from Notes, Safari, Messages, Mail, Maps and Calendar in one timeline with the newest first">
+  </picture>
+</p>
 
-## Install on Intel or Apple silicon
+## Get started
 
-Mac Clip 0.27 requires **macOS 13 Ventura or later**. Open **Apple menu → About This Mac** to check the version and processor.
+1. [Download Mac Clip 0.27](https://github.com/TayyabAbbas802/ClipShelf/releases/download/v0.27/Mac-Clip-0.27-universal.dmg). The same disk image works on Intel and M-series Macs.
+2. Open the DMG, drag **Mac Clip** into **Applications**, then launch it from there. Look for the clipboard in your menu bar.
+3. Copy two different items. Press **⇧⌘V** to open **All**, select the first item and press **Return**. Switch to your destination and paste with **⌘V**.
 
-| About This Mac shows | Architecture | Installer |
-| --- | --- | --- |
-| Processor with Intel in its name | x86_64 | Mac-Clip-0.27-universal.dmg |
-| Chip with Apple M1, M2, M3, M4 or a later M-series chip | arm64 | Mac-Clip-0.27-universal.dmg |
+> [!IMPORTANT]
+> This build is locally signed and has not been notarized by Apple. macOS may block it. Verify the source before opening. If you’re updating, [back up your clips](docs/Guide.md#install-on-intel-or-apple-silicon) first. Scheduled cleanup can run at launch.
 
-Both Macs use the same download. macOS selects the native executable. Clipboard history needs no developer tools, account, Rosetta or speech model. The older arm64-only installer does not run on Intel.
+<details>
+<summary><strong>Prefer Terminal? Download the DMG with one command</strong></summary>
 
-1. Obtain the universal DMG from the person distributing Mac Clip. If you received only the project source, see [Build from source](#build-from-source).
-2. Updating an older copy? Save any unfinished edits or recordings. In **Settings → Backup**, deselect **Export pinned clips only** to include unpinned history, enter a password of at least 10 characters and click **Export**. Keep the password. Check the cleanup schedule because overdue cleanup runs on launch. Choose **… → Quit Mac Clip** in the old app.
-3. Open the DMG and drag **Mac Clip** to **Applications**. If you received the universal ZIP, double-click to extract it and move the app to **Applications**. Replace the older Mac Clip app if prompted. Eject the mounted disk.
-4. Open **Finder → Applications → Mac Clip**. This build is locally signed and unnotarized. If macOS blocks it, verify the source before proceeding. On a managed Mac ask your administrator. Leave system security protections enabled.
-5. Look for the clipboard in the menu bar. The app runs there, so a Dock window may not appear. Copy something new after launching. The previous clipboard contents are skipped at startup.
-6. To start automatically after signing in, add Mac Clip to **Open at Login** in System Settings under **General → Login Items** (or **Login Items & Extensions**).
+Run this on your Mac to start the download in your default browser. Then follow steps 2 and 3 above.
 
-## Try All in one minute
+```sh
+open 'https://github.com/TayyabAbbas802/ClipShelf/releases/download/v0.27/Mac-Clip-0.27-universal.dmg'
+```
 
-1. Copy a sentence in Notes with **⌘C**, then copy different text in Safari.
-2. Press **⇧⌘V**. Choose **All** at the top of the sidebar. The Safari copy should appear above the Notes copy. Each row identifies its source app and time. Pinning or dragging apps changes the sidebar order only.
-3. Click an app to see just its clips. Switch back to **All** for the combined timeline. Use **⌘F** to search. Active type, date, collection and search filters still apply. Clear the search and filter chips to see everything.
-4. Use the arrow keys and **Return**, or click a clip’s copy button. Switch to the destination if needed and press **⌘V**. Copying an item again in its original app moves the matching entry to the top.
-5. Click text to edit it and press **⌘Return** to save or **Esc** to cancel. **⌘P** pins the selected clip. **⌘N** creates a snippet. The gear or **⌘,** opens Settings.
+To verify the file, compare the output below with the [published SHA-256 checksum](https://github.com/TayyabAbbas802/ClipShelf/releases/download/v0.27/Mac-Clip-0.27-universal.dmg.sha256). Adjust the path if your browser saved it elsewhere.
 
-## Optional access and troubleshooting
+```sh
+shasum -a 256 "$HOME/Downloads/Mac-Clip-0.27-universal.dmg"
+```
 
-- Regular clipboard history and manual copying work without Accessibility or Screen Recording access. For sequential **⌘V**, enable Mac Clip under **System Settings → Privacy & Security → Accessibility**. If you prefer, use **Copy Next** instead.
-- If the shortcut conflicts with another app, use the menu bar icon. For missing clips, check that capture is active, clear filters, check excluded apps and try ordinary text. Sensitive content may be skipped.
-- If a file or voice note no longer opens, check that its original file still exists. See the audio section below for model downloads and optional permissions.
-- To stop capturing, use Pause or quit from the **…** menu. Removing the app alone leaves its local history in place.
+</details>
 
-## Storage and privacy
+## Paste three clips into three fields
 
-Capture starts at launch and skips existing clipboard contents. Pause before copying anything private. The app polls every 150 ms and may miss rapid changes. It skips several common concealed, transient and autogenerated markers, but unmarked secrets can still be saved. History is stored unencrypted in ~/Library/Application Support/ClipShelf/history.sqlite. There is no sync. Clearing history leaves pinned clips and the system clipboard intact.
+Choose items in the order you need them with **⌘J** or the list button. Switch to the form and press **⌘V** once per field. Use **Tab** to move between fields.
 
-The default is 500 recent unpinned clips plus pins. Settings → History offers limits from 100 to 10,000. It stores plain text and web links up to 1 MB, PNG/TIFF images up to 16 MB and file references. Moving a file can break its reference. Source app names are estimates based on the foreground app.
+![Mac Clip with a name, email and company numbered one to three in the paste queue](docs/paste-queue.png)
 
-[Light preview](PreviewLight.png) · [Dark preview](PreviewDark.png)
+```mermaid
+flowchart LR
+    A["1 · Name<br/>Maya Chen"] -->|Tab| B["2 · Email<br/>maya@example.com"]
+    B -->|Tab| C["3 · Company<br/>North Studio"]
+    C --> D["Queue empty<br/>Normal paste resumes"]
+```
 
-The sidebar, toolbar and paste queue use Liquid Glass on macOS 26 and native materials on macOS 13–15. Reduce Transparency switches those surfaces to a solid background. The toolbar opens a new snippet (Command-N), audio transcription (Shift-Command-T) or the paste queue. Click the queue bar below the clips to edit the order or the × to stop sequential pasting.
+Click the queue count to reorder clips or **Save as Collection**. Select it under **Saved Sequences** to start again. Automatic queue advancement with **⌘V** requires macOS Accessibility access. **Copy Next** works manually.
 
-## Automatic screenshot copying
+## Capture a screenshot and paste it
 
-Open **Settings → History → Screenshots** and choose a system-wide destination for Shift-Command-3 and Shift-Command-4. Both choices preserve your macOS floating thumbnail setting. Use Shift-Command-5 → Options → Show Floating Thumbnail to change it.
+In **Settings → History → Screenshots**, choose what happens when you press **⇧⌘3** or **⇧⌘4**. This changes the screenshot destination system-wide.
 
-- **Copy Only** sends images straight to the clipboard without creating a Desktop file. This works even if Mac Clip is closed. While running, Mac Clip can animate a preview in the lower right after detecting a screenshot on the clipboard. It stays for five seconds, supports dragging, and opens Select Text when clicked. This AppKit preview is separate from Apple's screenshot editor. Disable it with **Show Mac Clip floating preview**. It respects Show Floating Thumbnail and Reduce Motion. Paused capture, app lock, exclusions, the history size limit and images without the screenshot metadata tag can suppress the preview.
-- **Copy and Save to Desktop** makes macOS save the file on your Desktop. Mac Clip copies the image once it appears. Keep Mac Clip running and allow Desktop access if requested. Existing files stay untouched.
+```mermaid
+flowchart TD
+    A["Capture a screenshot"] --> B["Copy Only"]
+    A --> C["Copy and Save to Desktop"]
+    B --> D["Clipboard"]
+    C --> E["Desktop file"]
+    E --> F["Mac Clip copies the image"]
+    F --> D
+    D --> G["Paste the image with ⌘V"]
+    D --> H["Select Text in Mac Clip"]
+```
 
-Paste with Command-V. Changing these options affects macOS screenshot shortcuts system-wide. History keeps its usual 16 MB image limit. The Desktop watcher skips automatic copies while paused, during an active paste queue or when the foreground app is excluded. Neither mode needs Accessibility or Screen Recording permission.
+**Copy Only** keeps your Desktop clear. **Copy and Save to Desktop** needs Mac Clip running and may require Desktop access. To extract an address or code, click an image in history and choose **Select Text** or **Select Area**. [Screenshot settings and limitations](docs/Guide.md#automatic-screenshot-copying)
 
-## Clipboard tools
+## Copy a WhatsApp voice note
 
-- Select clips with Command-J or the list button. Switch to the destination and press Command-V once per field. Mac Clip only takes over Command-V outside its own app when the queue is active and macOS Accessibility is available. Control-Option-V remains available too. The last paste empties the queue and clears that pasteboard item after 850 ms unless something else has been copied. A destination can refuse a paste, so confirm the result. If access is missing, use Copy Next manually.
-- Click the queue count, drag to reorder or reverse, then choose Save as Collection. This pins the clips. Select the name under Saved Sequences to start at number one. Use Sequence restarts the selected sequence. Choose Edit, change the order and use Update Sequence. To add more items, select the sequence, queue clips from other apps, then open the queue count and update. Changes to the live queue do not modify the saved order until you update. Right-click a saved sequence to remove it while keeping the clips. Copy Combined joins the queue and exits sequence mode.
-- Click clip text or choose Edit to edit in place. Command-Return saves, and Escape cancels. Edits persist in every sequence containing that clip. Edit Before Copying keeps the original intact. Command-Z in Mac Clip recovers the latest eligible deletion when five-minute recovery is enabled. Text editors retain their own undo while editing.
-- Open a clip’s menu for plain text, sharing, collections and editing. The editor can format JSON, clean links, convert Base64, sort lines, remove duplicates and expand {{date}} and {{time}}. Command-N makes a pinned snippet. Saved collections are available in the sidebar and in the filter menu alongside clip type and date. A collection pins a clip on assignment. Removing it leaves its pin in place.
-- History settings can enable local screenshot OCR and QR indexing. Turning it off removes the saved index text. Optional related matches use the English sentence embedding supplied by macOS when available. Search uses the first 512 characters for related results and full text for keywords. No external AI service is involved.
-- Right-click an app for exclusions or retention of unpinned clips. Pause for 5, 15 or 60 minutes from More. Likely secret text is skipped by default. Automatic clipboard clearing is off unless selected. No rule catches every secret. Images and files can contain confidential information. The app lock controls opening history, while the live database remains unencrypted. The window privacy request is best effort.
-- More → Recently Deleted keeps up to ten manually removed clips in memory for five minutes. Clear, expiration, pruning and quitting bypass recovery. Disable recovery under History. Backup exports use password-derived AES-GCM encryption. The default exports only pins. Restore merges entries by ID, skips exclusions and applies history limits. File clips store paths, so back up originals separately.
-- Ad-hoc builds can require re-adding Mac Clip in macOS Accessibility after updates. Use the installed copy in /Applications. A stable distribution signature is recommended for release.
+![A voice note in the WhatsApp group with playback, duration and Transcribe controls](VoiceNotePreview.png)
 
-## Build from source
+1. In **Settings → Audio**, enable **Copy WhatsApp voice notes** and **Star to Copy**.
+2. With WhatsApp Desktop in front, star a downloaded voice note. Wait for **Copied**, then paste into an app that accepts audio attachments. The star stays on.
+3. For a transcript, choose **Transcribe**. The optional Whisper model downloads once, uses about 190 MB and runs locally. Urdu and Roman Urdu are available.
 
-On either supported Mac, install Xcode with the macOS SDK, CMake and stable Rust via rustup. Open Xcode once to complete setup. In Terminal, change to the project folder containing build.sh. The first build uses the network for Rust targets and whisper.cpp. Run these commands from a logged-in macOS session.
+Mac Clip reads local WhatsApp media metadata and copies a reference to the original file. Deleting the original can break the clip. macOS may ask for access to WhatsApp data. [Voice setup and file compatibility](docs/Guide.md#copy-whatsapp-voice-notes)
 
-    rustup target add x86_64-apple-darwin aarch64-apple-darwin
-    ./build.sh
-    lipo -archs "dist/Mac Clip.app/Contents/MacOS/Mac Clip"
+## Keyboard shortcuts
 
-Check for both x86_64 and arm64. Copy **dist/Mac Clip.app** into Applications and follow the launch steps above. The build script creates the app bundle. Packaging a DMG is a separate step.
+| Action | Shortcut |
+| --- | --- |
+| Open history | **⇧⌘V** |
+| Search clips | **⌘F** |
+| Copy the selected clip | **Return** |
+| Pin or unpin a clip | **⌘P** |
+| Create a reusable snippet | **⌘N** |
+| Add to or remove from the queue | **⌘J** |
+| Save an inline edit | **⌘Return** |
+| Undo an eligible deletion | **⌘Z** |
+| Open settings | **⌘,** |
 
-The script prefers a project-local rustup installation under .build if present. It runs Rust tests, compiles both architectures, combines them with lipo, ad-hoc signs the bundle, verifies both slices and runs integration tests with a private pasteboard in the logged-in Mac session. Distribution outside this Mac may require Developer ID signing and notarization.
+## Control what gets saved
 
-## Sidebar
+History stays in a local, **unencrypted SQLite database**. Mac Clip has no cloud sync. Basic history works without Accessibility or Screen Recording permission.
 
-Click the pin beside the app name in the right pane, or right-click a sidebar app and choose Pin App. Pinned apps appear below All, above saved sequences and collections. Drag a row within Pinned or Apps to change its position. Use the pin to move between sections. Unpinned apps follow recent activity until manually reordered. To return to that order, choose Sort Unpinned Apps by Recent Activity from the sidebar menu.
+- **Pause** before copying private data or right-click an app and choose **Exclude Future Copies**. Sensitive text detection can miss secrets.
+- **Pin individual clips** to keep them through scheduled cleanup. Pinning an app only moves its sidebar entry.
+- **Choose when to clear unpinned history** in Settings. Options include every 24 hours, every 7 days, every month or never.
+- **Export a password-protected backup** from Settings → Backup. Deselect **Export pinned clips only** to include unpinned history.
 
-An app pin controls placement only. Pin individual clips to preserve them when clearing history. Apps with no matching clips are hidden, but saved positions return when clips reappear.
-
-## Read text from an image
-
-Click an image clip or Select Text. In Live Text mode drag across words and press Command-C. On macOS 14 or later the Copy Selection button also copies the selected words. Select Area lets you drag a rectangle in any direction and copy the text recognized inside it. Use the zoom controls and scroll to reach small details. Clear Area restores the full transcript. Recognition uses local Apple frameworks. When Live Text is unavailable the viewer uses area recognition. Verify important numbers and spelling before using the result.
-
-## Automatic cleanup
-
-Open the sidebar gear or press Command-Comma. Choose Never (default), Every 24 hours, Every 7 days or Every month, then click Done. A changed interval starts immediately. At each deadline Mac Clip removes all unpinned history through that deadline, including recent clips. Pinning an app only changes its position. If Mac Clip was closed, it catches up at the next launch. The current macOS clipboard stays intact. The selected history limit applies even with Never selected.
-
-The trash button in each clip row immediately deletes that single saved clip, including a pinned one.
-
-## Audio and WhatsApp voice notes
-
-Transcription starts disabled. Choose Settings → Audio → Enable & Download Whisper, or open Transcribe and confirm. Mac Clip downloads the multilingual Small Q5 model (190 MB) from Hugging Face, checks its SHA-256 and stores it in ~/Library/Application Support/ClipShelf/Models. Cancel or retry there. Disable keeps the model for offline reuse. Remove Model frees the space. The universal whisper.cpp engine ships inside the app. WhatsApp voice copying runs independently. The default engine runs locally when you press Transcribe and exits when finished. Select Auto-detect or choose a specific language such as Urdu. Apple Speech is also available. Copy an audio file in Finder, then click Transcribe next to the saved file. You can also drop an audio file onto the window or open the waveform button in the toolbar and choose a file. Source files must remain accessible. Try WAV, M4A or MP3 if the system cannot decode an Ogg/Opus file.
-
-With the desktop WhatsApp app open on macOS 14.2 or newer, click the waveform button, start capture, then play your voice note in WhatsApp. Approve the system audio permission if prompted. Click the recording icon in the menu bar to return and stop. Playback capture makes a new mono WAV recording of WhatsApp output, including notification sounds. It does not access chats, the microphone, WhatsApp Web, or audio from other apps. Capture stops after ten minutes. You can transcribe immediately or choose Save & Copy Audio to copy a saved file reference. Unsaved recordings are temporary and removed when the audio sheet closes normally.
-
-Select the spoken language and click Transcribe. For Apple Speech, when the Mac reports on-device speech support, the recognizer requires local processing. For other available languages you must explicitly opt in before sending the selected audio to Apple. Available languages depend on the Mac. A language missing from the menu cannot be transcribed with this version. Allow Speech Recognition if prompted. Review the editable result and click Copy Transcript. Long recordings may be truncated by the system speech service.
-
-
-## Whisper build
-
-Run ./build.sh to build and package both architectures. On the first build, CMake compiles the upstream whisper.cpp v1.9.5 CLI for both architectures. Builds never download or bundle model weights. Run bash test-download.sh with a local .build/speech/ggml-small-q5_1.bin fixture to simulate first use, retry and removal. To reproduce offline, preserve .build/speech from a completed build. The Intel helper uses AVX2. Apple Silicon uses the arm64 binary. No system-wide CLI is required. Audio conversion uses macOS afconvert and private temporary files that are removed on normal completion or cancellation.
-
-## Fast mode
-
-Mac Clip reuses Whisper’s first encoded window when identifying the language. Fast mode sizes the input window for short clips, uses greedy decoding and allows one retry. Turn it off for the full context and beam search if a transcript needs a second pass. The four-thread helper runs only on request. The elapsed timer includes audio conversion. Build the helper with build-whisper.sh after applying changes to whisper-window.patch to a fresh upstream source tree.
-
-## Urdu and Roman Urdu
-
-In the Whisper language menu, choose Urdu or Roman Urdu before transcribing. Both force the Urdu language token instead of detecting Hindi. Roman Urdu converts the resulting Urdu spelling to informal Latin letters locally. The Script control switches views without rerunning speech recognition. Copy Transcript copies the displayed text. Editing the Urdu source regenerates Roman spelling the next time you switch. Review names and unfamiliar words. The converter uses common chat spellings with a letter-based fallback, so unwritten vowels can be missing.
-
-## Copy WhatsApp voice notes
-
-In Settings → Audio, enable **Copy WhatsApp voice notes**. Press **⌥⌘C** while WhatsApp Desktop is frontmost, with its context menu closed. Alternatively open Mac Clip → **…** → **Copy WhatsApp Voice Note…**. Select by date, time and duration. This picker works without Accessibility or recording permissions. macOS may ask for access to WhatsApp data. Only existing local files are listed. When the shortcut is taken, use the menu.
-
-**Star to Copy** is a separate switch in Settings → Audio under Copy WhatsApp voice notes. With WhatsApp Desktop in front, choose Star from the dropdown arrow or right-click menu of a downloaded audio message. There is no click deadline. Wait for Copied, then paste with Command-V. The star remains. For a previously starred note, unstar it, then right-click and star it again. This works independently of Accessibility, screen recording and transcription.
-
-While WhatsApp is in front, Mac Clip watches for changes to the local SQLite database and write-ahead log, comparing starred audio row IDs against a read-only baseline. Existing stars are ignored. It retrieves the matching file by row ID, never by estimated duration. Switching apps stops the watcher. Multiple simultaneous audio stars cancel the copy. Finish any active paste queue first. A star synced from a linked device during the same interval could also trigger a copy. Verify the attachment before sending it. Turn Star to Copy off to use Star only for bookmarks.
-
-Optional automatic bubble matching requires Accessibility. Turn on **Also detect right-clicked notes with Accessibility** to use the original helper. Right-click a voice note and choose **Copy through Mac Clip** beside its menu. When the time and duration identify one note, Mac Clip uses it directly. Otherwise choose by date, time and duration. WhatsApp can round durations differently by one second. Confirm the attachment before sending it.
-
-After **Copied**, press **⌘V** in an app that accepts audio file attachments. Mac Clip places the original local file URL on the Mac clipboard. Unless capture is paused or WhatsApp is excluded, the WhatsApp group also gets a Voice Note row. The history and its backups contain a file reference and duration, with no audio data. Copying the same path moves one row to the top and preserves pins and collections.
-
-Use Play or Pause next to the waveform, Pin to keep a note in history, Transcribe to open the optional speech tool, or the copy icon to paste again without starring. The trash button removes only the reference. Opus playback and waveform extraction use an existing FFmpeg installation and decode into memory. Whisper still uses its temporary working directory for conversion when a transcript is requested.
-
- Removing the original from WhatsApp can invalidate the clipboard. The receiving app needs access to the file and support for its format, usually Opus. A text-only field may paste a path. Mac Clip never presses Save, exports audio, starts playback, sends a message or starts transcription during copy.
-
-With the helper enabled, invoking Copy uses a read-only query against the local WhatsApp Desktop media index for timestamps, durations and media paths. It does not query chat text. The lookup depends on the WhatsApp database schema and macOS permissions. Notes must already be present locally. The picker can include other chats, as the lookup does not use contact names. The optional Whisper transcription action can use an existing FFmpeg installation to decode Opus in a temporary working folder.
+[Storage and privacy](docs/Guide.md#storage-and-privacy) · [Troubleshooting](docs/Guide.md#optional-access-and-troubleshooting) · [Build from source](docs/Guide.md#build-from-source) · [Report an issue](https://github.com/TayyabAbbas802/ClipShelf/issues)
