@@ -74,10 +74,12 @@ import SQLite3
     picture.lockFocus()
     NSColor.white.setFill()
     NSRect(x:0,y:0,width:640,height:100).fill()
-    ("TEST CLIPSHELF 2026" as NSString).draw(at:NSPoint(x:30,y:25),withAttributes:[.font:NSFont.systemFont(ofSize:40),.foregroundColor:NSColor.black])
+    ("TEST MAC CLIP 2026" as NSString).draw(at:NSPoint(x:30,y:25),withAttributes:[.font:NSFont.systemFont(ofSize:40),.foregroundColor:NSColor.black])
     picture.unlockFocus()
     let scanned = ImageIndex.read(picture.tiffRepresentation!)
     precondition(scanned.contains("2026"))
+    let png = NSBitmapImageRep(data:picture.tiffRepresentation!)!.representation(using:.png,properties:[:])!
+    try testScreenshots(dir,png:png,board:b)
     print("Screenshot OCR and lean bundle passed")
 }
 
@@ -218,4 +220,65 @@ func testSequence() {
     let count = board.changeCount
     precondition(!restored.copy(c,to:board) && board.changeCount == count)
     print("Voice history, original URL, pin, deduplication, privacy, delete, undo and missing source passed")
+}
+
+private func testScreenshots(_ root:URL,png:Data,board:NSPasteboard) throws {
+    let domain = "local.clipshelf.test." + UUID().uuidString
+    let settings = UserDefaults(suiteName:domain)!
+    defer { settings.removePersistentDomain(forName:domain) }
+    let modes = ScreenshotSettings(domain:domain,defaults:settings)
+    settings.set("png",forKey:"type")
+    settings.set(true,forKey:"show-thumbnail")
+    precondition(modes.apply(.clipboard) && modes.mode == .clipboard && modes.watchedFolder == nil)
+    precondition(settings.bool(forKey:"show-thumbnail") && modes.showPreview)
+    precondition(modes.apply(.desktop) && modes.mode == .desktop)
+    precondition(settings.bool(forKey:"show-thumbnail"))
+    settings.set(false,forKey:"show-thumbnail")
+    precondition(!modes.showPreview)
+    precondition(modes.watchedFolder?.path == FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Desktop").path)
+    precondition(modes.apply(.clipboard) && modes.watchedFolder == nil)
+    precondition(settings.object(forKey:"show-thumbnail") as? Bool == false)
+    precondition(!modes.showPreview && !ScreenshotTag.matches(png))
+    precondition(settings.string(forKey:"type") == "png")
+    print("Screenshot switching preserves the macOS floating thumbnail preference")
+    let folder = root.appendingPathComponent("captures")
+    try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+    func tag(_ file:URL) {
+        var byte:UInt8 = 1
+        precondition(setxattr(file.path,ScreenshotFolder.tag,&byte,1,0,0) == 0)
+    }
+    let old = folder.appendingPathComponent("old.png")
+    try png.write(to:old)
+    tag(old)
+    let ready = DispatchSemaphore(value:0), copied = DispatchSemaphore(value:0)
+    let watcher = ScreenshotFolder(folder) { data in
+        precondition(data == png)
+        copied.signal()
+    }
+    defer { watcher.stop() }
+    watcher.start { ok in precondition(ok); ready.signal() }
+    precondition(ready.wait(timeout:.now()+3) == .success)
+    try png.write(to:folder.appendingPathComponent("ordinary.png"))
+    precondition(copied.wait(timeout:.now()+0.25) == .timedOut)
+    let file = folder.appendingPathComponent("regional name.png")
+    try png.write(to:file,options:.atomic)
+    Thread.sleep(forTimeInterval:0.11)
+    tag(file)
+    precondition(copied.wait(timeout:.now()+3) == .success)
+    let h = History(path:":memory:")
+    func copy() { h.copyScreenshot(png,to:board,source:"Sample",bundleID:"test.sample") }
+    copy()
+    precondition(board.data(forType:.png) == png && board.string(forType:.fileURL) == nil)
+    precondition(h.items.count == 1 && h.items.first?.kind == .image && h.items.first?.source == "Sample")
+    let revision = board.changeCount
+    h.paused = true
+    copy()
+    h.paused = false
+    h.enqueue(h.items[0])
+    copy()
+    h.clearQueue()
+    h.exclude("test.sample")
+    copy()
+    precondition(board.changeCount == revision && FileManager.default.fileExists(atPath:file.path))
+    print("Automatic screenshot copy, late metadata, history and privacy checks passed")
 }

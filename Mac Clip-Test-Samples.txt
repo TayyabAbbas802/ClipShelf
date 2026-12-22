@@ -1,4 +1,4 @@
-ClipShelf 0.14 • TextEdit test samples
+Mac Clip 0.14 • TextEdit test samples
 
 Select one example at a time and press Command-C. Pause briefly between copies.
 Use a separate blank TextEdit document for pasting.
@@ -14,7 +14,7 @@ ORCHID DELIVERY • Blue parcel at Gate Seven
 RELATED SEARCH • Copy the sentence, then search for “car repair”
 The mechanic fixed my automobile at the garage.
 
-SNIPPET • Save with Command-N inside ClipShelf
+SNIPPET • Save with Command-N inside Mac Clip
 Review completed on {{date}} at {{time}}.
 
 LINK CLEANUP

@@ -8,6 +8,8 @@ import LocalAuthentication
     var window: NSWindow!
     var key: EventHotKeyRef?
     var noteMenu:WhatsAppMenu!
+    let screenshots = ScreenshotCopy()
+    let preview = ScreenshotPreview()
     var previous: NSRunningApplication?
     var queueKey:EventHotKeyRef?
     var history:History!
@@ -67,7 +69,7 @@ import LocalAuthentication
         authenticating = true
         let context = LAContext()
         Task {
-            let ok = try? await context.evaluatePolicy(.deviceOwnerAuthentication,localizedReason:"Access ClipShelf history")
+            let ok = try? await context.evaluatePolicy(.deviceOwnerAuthentication,localizedReason:"Access Mac Clip history")
             authenticating = false
             if ok == true { action() }
         }
@@ -120,11 +122,11 @@ import LocalAuthentication
         edit.addItem(withTitle:"Redo",action:Selector(("redo:")),keyEquivalent:"Z")
         NSApp.mainMenu = menu
         status = NSStatusBar.system.statusItem(withLength:NSStatusItem.squareLength)
-        status.button?.image = NSImage(systemSymbolName:"doc.on.clipboard",accessibilityDescription:"ClipShelf")
+        status.button?.image = NSImage(systemSymbolName:"doc.on.clipboard",accessibilityDescription:"Mac Clip")
         NotificationCenter.default.addObserver(self,selector:#selector(recordingChanged(_:)),name:.voiceRecording,object:nil)
         status.button?.target = self
         status.button?.action = #selector(toggle)
-        status.button?.toolTip = "ClipShelf  ⇧⌘V"
+        status.button?.toolTip = "Mac Clip  ⇧⌘V"
         window = shelfWindow()
         window.isReleasedWhenClosed = false
         window.collectionBehavior = [.moveToActiveSpace,.fullScreenAuxiliary]
@@ -156,7 +158,7 @@ import LocalAuthentication
             return noErr
         },1,&spec,nil,nil)
         if RegisterEventHotKey(UInt32(kVK_ANSI_V),UInt32(cmdKey | shiftKey),EventHotKeyID(signature:0x43534846,id:1),GetApplicationEventTarget(),0,&key) != noErr {
-            history.error = "⇧⌘V is unavailable. Open ClipShelf from the menu bar."
+            history.error = "⇧⌘V is unavailable. Open Mac Clip from the menu bar."
         }
         noteMenu.report = { [weak self] message in
             guard let self else { return }
@@ -172,13 +174,25 @@ import LocalAuthentication
         }
         noteMenu.start()
         history.start()
+        screenshots.start(history)
+        history.onClipboardImage = { [weak self] data in
+            guard ScreenshotSettings.system.showPreview, ScreenshotTag.matches(data),
+                  let image = NSImage(data:data) else { return }
+            self?.preview.show(image)
+        }
+        preview.open = { [weak self] image in
+            guard let self, !history.prefs.lock else { return }
+            if !self.window.isKeyWindow { self.toggle() }
+            guard self.window.attachedSheet == nil else { return }
+            NotificationCenter.default.post(name:.openScreenshot,object:image)
+        }
         if !history.prefs.lock { toggle() }
     }
     @objc func recordingChanged(_ event:Notification) {
         let active = event.object as? Bool == true
-        status.button?.image = NSImage(systemSymbolName:active ? "record.circle.fill" : "doc.on.clipboard",accessibilityDescription:active ? "Recording WhatsApp audio" : "ClipShelf")
+        status.button?.image = NSImage(systemSymbolName:active ? "record.circle.fill" : "doc.on.clipboard",accessibilityDescription:active ? "Recording WhatsApp audio" : "Mac Clip")
         status.button?.contentTintColor = active ? .systemRed : nil
-        status.button?.toolTip = active ? "Recording WhatsApp audio • Click to return" : "ClipShelf  ⇧⌘V"
+        status.button?.toolTip = active ? "Recording WhatsApp audio • Click to return" : "Mac Clip  ⇧⌘V"
     }
     func hide() {
         NotePlayer.shared.stop()
@@ -259,6 +273,11 @@ func testHistory() {
     }
     put("New note")
     let reopened = History(path:path)
+    let recent = AppGroup.all(reopened.items)
+    precondition(recent.clips.map(\.id) == reopened.items.map(\.id))
+    precondition(recent.clips.first?.text == "New note")
+    precondition(recent.clips.prefix(3).map(\.source) == ["Notes","WhatsApp","WhatsApp"])
+    precondition(AppGroup.all([]).clips.isEmpty)
     let ordered = reopened.sidebar.sorted(AppGroup.grouped(reopened.items))
     precondition(ordered.map(\.id) == ["WhatsApp","Finder","Notes","Preview"])
     precondition(ordered[0].clips.map(\.text) == ["Café sample","Latest message"])

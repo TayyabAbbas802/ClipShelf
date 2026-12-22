@@ -25,7 +25,7 @@ enum Archive {
         return Data("CS01".utf8) + salt + box.combined!
     }
     static func decrypt(_ data:Data,pass:String) throws -> [BackupEntry] {
-        guard data.count > 48, data.starts(with:Data("CS01".utf8)) else { throw VoiceError("Select a ClipShelf backup.") }
+        guard data.count > 48, data.starts(with:Data("CS01".utf8)) else { throw VoiceError("Select a Mac Clip backup.") }
         let box = try AES.GCM.SealedBox(combined:data.dropFirst(20))
         let plain = try AES.GCM.open(box,using:key(pass,data.subdata(in:4..<20)))
         return try PropertyListDecoder().decode([BackupEntry].self,from:plain)
@@ -47,7 +47,7 @@ struct BackupView:View {
             url = path
         } else {
             let panel = NSSavePanel()
-            panel.nameFieldStringValue = "ClipShelf.clipshelf"
+            panel.nameFieldStringValue = "Mac Clip.clipshelf"
             guard panel.runModal() == .OK, let path = panel.url else { return }
             url = path
         }

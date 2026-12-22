@@ -5,12 +5,41 @@ func shelfWindow() -> NSWindow {
     let window = NSWindow(contentRect:NSRect(origin:.zero,size:shelfSize),
                           styleMask:[.titled,.closable,.resizable,.miniaturizable,.fullSizeContentView],
                           backing:.buffered,defer:false)
-    window.title = "ClipShelf"
+    window.title = "Mac Clip"
     window.titleVisibility = .hidden
     window.titlebarSeparatorStyle = .none
     window.titlebarAppearsTransparent = true
     window.contentMinSize = NSSize(width:706,height:442)
+    for kind in [NSWindow.ButtonType.closeButton,.miniaturizeButton,.zoomButton] {
+        window.standardWindowButton(kind)?.isHidden = true
+    }
     return window
+}
+
+// Use AppKit buttons inside the inset header so the controls and title share
+// a centerline without a toolbar covering SwiftUI actions in the detail pane.
+struct ShelfWindowControls:NSViewRepresentable {
+    final class Controls:NSView {
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            for case let button as NSButton in subviews { button.target = window }
+        }
+    }
+    func makeNSView(context:Context) -> NSView {
+        let host = Controls()
+        let kinds:[NSWindow.ButtonType] = [.closeButton,.miniaturizeButton,.zoomButton]
+        for (i,kind) in kinds.enumerated() {
+            guard let button = NSWindow.standardWindowButton(kind,for:[.titled,.closable,.resizable,.miniaturizable]) else { continue }
+            button.translatesAutoresizingMaskIntoConstraints = false
+            host.addSubview(button)
+            NSLayoutConstraint.activate([
+                button.centerXAnchor.constraint(equalTo:host.leadingAnchor,constant:7 + CGFloat(i)*20),
+                button.centerYAnchor.constraint(equalTo:host.centerYAnchor)
+            ])
+        }
+        return host
+    }
+    func updateNSView(_ view:NSView,context:Context) {}
 }
 
 struct SidebarMaterial: NSViewRepresentable {
@@ -47,6 +76,10 @@ struct SourceIcon: View {
 struct AppGroup: Identifiable {
     let id: String
     let clips: [Clip]
+    static let allID = "library:all"
+    static func all(_ clips:[Clip]) -> AppGroup {
+        AppGroup(id:allID, clips:clips)
+    }
     // History arrives in capture order, including after reopening SQLite.
     static func grouped(_ rows: [Clip]) -> [AppGroup] {
         let grouped = Dictionary(grouping:rows,by: \.source)
@@ -78,6 +111,7 @@ struct MessageRow: View {
     let clip: Clip
     let history: History
     let selected: Bool
+    let showSource: Bool
     let transcribe: (URL) -> Void
     let readText: (NSImage) -> Void
     let copy: () -> Void
@@ -143,6 +177,10 @@ struct MessageRow: View {
     private var metadata:some View {
         HStack(spacing:7) {
             if clip.pinned { Image(systemName:"pin.fill").foregroundStyle(Color.accentColor).accessibilityLabel("Pinned") }
+            if showSource {
+                SourceIcon(clip:clip,size:16)
+                Text(clip.source).lineLimit(1).help(clip.source)
+            }
             Text(timestamp).help(clip.date.formatted()).lineLimit(1)
             if let name = clip.collection {
                 Image(systemName:"folder").imageScale(.small)

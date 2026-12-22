@@ -5,7 +5,7 @@ struct Shelf: View {
     let close: () -> Void
     @State private var query = ""
     @State private var filter = "All"
-    @State private var appID: String?
+    @State private var appID: String? = AppGroup.allID
     @State private var selected: String?
     @State private var voice:VoiceSource?
     @State private var imageClip: ImageClip?
@@ -145,13 +145,13 @@ struct Shelf: View {
     private func groupHeader(_ group:AppGroup) -> some View {
         let sequence = group.id.hasPrefix(orderPrefix)
         let folder = group.id.hasPrefix(folderPrefix)
-        let name = sequence ? String(group.id.dropFirst(orderPrefix.count)) : folder ? String(group.id.dropFirst(folderPrefix.count)) : group.id
+        let name = group.id == AppGroup.allID ? "All" : sequence ? String(group.id.dropFirst(orderPrefix.count)) : folder ? String(group.id.dropFirst(folderPrefix.count)) : group.id
         let pinned = history.sidebar.pins.contains(group.id)
         return HStack(spacing:10) {
             VStack(alignment:.leading,spacing:3) {
                 HStack(spacing:7) {
                     Text(name).font(.system(size:23,weight:.bold)).lineLimit(1).help(name)
-                    if !folder && !sequence {
+                    if group.id != AppGroup.allID && !folder && !sequence {
                         Button { history.updateSidebar { $0.toggle(group.id) } } label: {
                             ShelfSymbol(symbol:pinned ? "pin.fill" : "pin",size:25,tint:pinned ? Color.accentColor : Color.secondary)
                         }.buttonStyle(.plain).help(pinned ? "Unpin App" : "Pin App")
@@ -192,9 +192,12 @@ struct Shelf: View {
         return VStack(spacing:0) {
             HStack {
                 Spacer()
-                Text("ClipShelf").font(.system(size:13,weight:.semibold)).foregroundStyle(.primary)
+                Text("Mac Clip").font(.system(size:13,weight:.semibold)).foregroundStyle(.primary)
                 Spacer()
-            }.padding(.leading,36).frame(height:31).background(DragRegion())
+            }.padding(.leading,52).frame(height:34).background(DragRegion())
+             .overlay(alignment:.leading) {
+                 ShelfWindowControls().frame(width:54,height:22).padding(.leading,10)
+             }
             HStack(spacing:7) {
                 HStack(spacing:6) {
                     Image(systemName:"magnifyingglass").foregroundStyle(searching ? Color.accentColor : Color.secondary)
@@ -243,6 +246,14 @@ struct Shelf: View {
             if meaningUnavailable { Text("Using keyword search").font(.caption).foregroundStyle(.secondary) }
             ScrollViewReader { proxy in
                 List(selection:librarySelection) {
+                    HStack(spacing:9) {
+                        Image(systemName:"tray.full").font(.system(size:17)).frame(width:26,height:26)
+                        Text("All").font(.system(size:13,weight:.medium))
+                        Spacer()
+                        Text(apps.reduce(0) { $0 + $1.clips.count }.formatted())
+                            .font(.callout.monospacedDigit()).foregroundStyle(.secondary)
+                    }.padding(.vertical,3).contentShape(Rectangle()).tag(AppGroup.allID)
+                     .help("Clips from every app, newest first")
                     appSection(apps.filter { history.sidebar.pins.contains($0.id) },pinned:true)
                     library
                     appSection(apps.filter { !history.sidebar.pins.contains($0.id) },pinned:false)
@@ -285,7 +296,7 @@ struct Shelf: View {
                     }
                     Button("Clear Unpinned Clips…") { clearing = true }
                     Divider()
-                    Button("Quit ClipShelf") { NSApp.terminate(nil) }.keyboardShortcut("q")
+                    Button("Quit Mac Clip") { NSApp.terminate(nil) }.keyboardShortcut("q")
                 } label: { ShelfSymbol(symbol:"ellipsis.circle") }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().accessibilityLabel("More actions")
             }.foregroundStyle(.secondary).buttonStyle(.plain).padding(.leading,16).padding(.trailing,10).frame(height:47)
         }.shelfSurface(22,sidebar:true)
@@ -298,7 +309,7 @@ struct Shelf: View {
                 ScrollView {
                     LazyVStack(spacing:2) {
                         ForEach(group.clips) { clip in
-                            MessageRow(clip:clip,history:history,selected:clip.id == active.id,
+                            MessageRow(clip:clip,history:history,selected:clip.id == active.id,showSource:group.id == AppGroup.allID,
                                        transcribe:{ voice = VoiceSource(file:$0) },
                                        readText:{ image in
                                            selected = clip.id
@@ -334,7 +345,7 @@ struct Shelf: View {
                 else {
                     VStack(spacing:10) {
                         HStack {
-                            Text("Clipboard").font(.system(size:23,weight:.bold))
+                            Text(appID == AppGroup.allID ? "All" : "Clipboard").font(.system(size:23,weight:.bold))
                             Spacer()
                             mainTools
                         }.padding(.horizontal,18).frame(height:80).background(DragRegion())
@@ -344,7 +355,7 @@ struct Shelf: View {
                         Text(history.items.isEmpty ? "No Clips Yet" : "No Results").font(.title2.bold())
                         Text(history.items.isEmpty ? "Copy text, links, images or files to see them here." : "Try another search or change the filter.")
                             .foregroundStyle(.secondary).multilineTextAlignment(.center)
-                        if !history.items.isEmpty { Button("Show All Clips") { appID = nil; filter = "All"; range = 0; collection = nil; query = "" }.padding(.top,4) }
+                        if !history.items.isEmpty { Button("Show All Clips") { appID = AppGroup.allID; filter = "All"; range = 0; collection = nil; query = "" }.padding(.top,4) }
                         Spacer()
                     }
                 }
@@ -369,7 +380,7 @@ struct Shelf: View {
     var body: some View {
         let clips = results
         let apps = history.sidebar.sorted(AppGroup.grouped(clips))
-        let group = libraryGroup(clips) ?? apps.first { $0.id == appID } ?? apps.first
+        let group:AppGroup? = libraryGroup(clips) ?? apps.first { $0.id == appID } ?? AppGroup.all(clips)
         let rows = group?.clips ?? []
         let active = rows.first(where: { $0.id == selected }) ?? rows.first
         layout(apps,group,rows,active)
@@ -389,11 +400,14 @@ struct Shelf: View {
         .onChange(of:filter) { _ in selected = rows.first?.id }
         .onChange(of:active?.id) { selected = $0 }
         .onReceive(NotificationCenter.default.publisher(for:NSWindow.didBecomeKeyNotification)) { event in
-            guard (event.object as? NSWindow)?.title == "ClipShelf" else { return }
-            let first = history.sidebar.sorted(AppGroup.grouped(history.items)).first
+            guard (event.object as? NSWindow)?.title == "Mac Clip" else { return }
             if libraryGroup(history.items) == nil {
-                query = ""; filter = "All"; appID = first?.id; selected = first?.clips.first?.id; searching = true
+                query = ""; filter = "All"; range = 0; collection = nil
+                appID = AppGroup.allID; selected = history.items.first?.id; searching = true
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for:.openScreenshot)) { event in
+            if let image = event.object as? NSImage { imageClip = ImageClip(image,id:UUID().uuidString) }
         }
         .dropDestination(for:URL.self) { urls,_ in
             guard voice == nil, let file = urls.first(where:VoiceSource.accepts) else { return false }
@@ -410,7 +424,7 @@ struct Shelf: View {
         .alert("Remove saved sequence?",isPresented:Binding(get:{removing != nil},set:{if !$0 { removing = nil }})) {
             Button("Cancel",role:.cancel) {}
             Button("Remove",role:.destructive) {
-                if let name = removing, history.saveSequence(name,remove:true) { appID = nil }
+                if let name = removing, history.saveSequence(name,remove:true) { appID = AppGroup.allID }
             }
         } message: { Text("The clips will stay in your history and keep their pins.") }
         .alert("Limit history for " + retentionApp + "?",isPresented:Binding(get:{retentionDays > 0},set:{ if !$0 { retentionDays = 0 } })) {
@@ -421,6 +435,6 @@ struct Shelf: View {
             Button("Cancel",role:.cancel) {}
             Button("Clear",role:.destructive) { history.clear() }
         }
-        .alert("ClipShelf",isPresented:Binding(get:{ history.error != nil },set:{ if !$0 { history.error = nil } })) { Button("OK") {} } message: { Text(history.error ?? "") }
+        .alert("Mac Clip",isPresented:Binding(get:{ history.error != nil },set:{ if !$0 { history.error = nil } })) { Button("OK") {} } message: { Text(history.error ?? "") }
     }
 }

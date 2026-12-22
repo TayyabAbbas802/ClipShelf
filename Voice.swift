@@ -237,7 +237,7 @@ struct VoiceSource: Identifiable {
                 guard let self, self.generation == token else { return }
                 guard status == .authorized else {
                     self.working = false
-                    self.message = "Allow ClipShelf in System Settings → Privacy & Security → Speech Recognition."
+                    self.message = "Allow Mac Clip in System Settings → Privacy & Security → Speech Recognition."
                     return
                 }
                 self.beginRecognition(file,token:token)

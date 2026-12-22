@@ -34,7 +34,7 @@ final class WhatsAppAudio {
         guard process != 0 else { throw VoiceError("Play and pause the note in WhatsApp once, then try again.") }
         let description = CATapDescription(monoMixdownOfProcesses:[process])
         description.isPrivate = true
-        description.name = "ClipShelf • WhatsApp"
+        description.name = "Mac Clip • WhatsApp"
         description.muteBehavior = .unmuted
         try check(AudioHardwareCreateProcessTap(description,&tap))
         var address = AudioObjectPropertyAddress(mSelector:kAudioTapPropertyFormat,mScope:kAudioObjectPropertyScopeGlobal,mElement:kAudioObjectPropertyElementMain)
@@ -43,7 +43,7 @@ final class WhatsAppAudio {
         try check(AudioObjectGetPropertyData(tap,&address,0,nil,&size,&format))
         guard format.mBytesPerFrame > 0, format.mChannelsPerFrame == 1 else { throw VoiceError("Unexpected WhatsApp audio format.") }
         let config:[String:Any] = [
-            kAudioAggregateDeviceNameKey:"ClipShelf Voice Note",
+            kAudioAggregateDeviceNameKey:"Mac Clip Voice Note",
             kAudioAggregateDeviceUIDKey:UUID().uuidString,
             kAudioAggregateDeviceIsPrivateKey:true,
             kAudioAggregateDeviceTapAutoStartKey:true,

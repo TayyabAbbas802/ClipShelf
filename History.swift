@@ -436,6 +436,7 @@ final class History: ObservableObject {
         }
     }
     func clear() { deleted = []; for clip in items where !clip.pinned { remove(clip,undo:false) } }
+    var onClipboardImage:((Data)->Void)?
     func capture(_ board: NSPasteboard, source: String, bundleID: String? = nil) {
         guard !paused, !prefs.excluded.contains(source), !prefs.excluded.contains(bundleID ?? ""), let (original,data) = Clip.read(board,source:source) else { return }
         if prefs.protect && [.link,.text].contains(original.kind) && PrivacyFilter.sensitive(original.text) {
@@ -446,6 +447,9 @@ final class History: ObservableObject {
                 }
             }
             return
+        }
+        if original.kind == .image, board === NSPasteboard.general, !prefs.lock, !prefs.excluded.contains("Screenshot") {
+            onClipboardImage?(data)
         }
         record(original,data,source:source,bundleID:bundleID)
     }
@@ -546,6 +550,16 @@ final class History: ObservableObject {
         }
         cleanupTimer = alarm
         RunLoop.main.add(alarm,forMode:.common)
+    }
+    func copyScreenshot(_ png:Data,to board:NSPasteboard,source:String,bundleID:String?) {
+        guard !paused, queue.isEmpty, !prefs.excluded.contains(source),
+              !prefs.excluded.contains(bundleID ?? ""), !prefs.excluded.contains("Screenshot") else { return }
+        let item = NSPasteboardItem()
+        guard item.setData(png,forType:.png) else { return }
+        board.clearContents()
+        guard board.writeObjects([item]) else { return }
+        if board === NSPasteboard.general { change = board.changeCount }
+        capture(board,source:source,bundleID:bundleID)
     }
     func start() {
         cleanIfDue()

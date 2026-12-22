@@ -246,12 +246,12 @@ private final class CopyNoteButton: NSButton {
         background.layer?.cornerRadius = 9
         background.layer?.masksToBounds = true
         let button = CopyNoteButton(frame:background.bounds)
-        button.title = " Copy through ClipShelf"
+        button.title = " Copy through Mac Clip"
         button.image = NSImage(systemSymbolName:"doc.on.clipboard",accessibilityDescription:nil)
         button.imagePosition = .imageLeading
         button.isBordered = false
         button.font = .menuFont(ofSize:14)
-        button.toolTip = "Copy through ClipShelf (⌥⌘C)"
+        button.toolTip = "Copy through Mac Clip (⌥⌘C)"
         button.choose = { [weak self] in self?.copyNote() }
         background.addSubview(button)
         window.contentView = background

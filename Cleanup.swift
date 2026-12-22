@@ -61,6 +61,7 @@ struct CleanupSettings: View {
             }
             Divider()
             Toggle("Keep deleted clips for 5 minutes",isOn:$history.prefs.trash)
+            ScreenshotOptions()
             Toggle("Index screenshot text and QR codes",isOn:$history.prefs.scan)
             if history.indexing { ProgressView("Indexing images on this Mac…").controlSize(.small) }
             Toggle("Show related English search results",isOn:$history.prefs.semantic)
@@ -105,7 +106,7 @@ struct CleanupSettings: View {
                     .onChange(of:enabled) { _ in
                         NotificationCenter.default.post(name:.whatsAppMenuSettings,object:nil)
                     }
-                Text("Press ⌥⌘C in WhatsApp or use ClipShelf’s More menu. Choose a local note by time and duration, then paste with ⌘V. No Accessibility access or extra audio file required.")
+                Text("Press ⌥⌘C in WhatsApp or use Mac Clip’s More menu. Choose a local note by time and duration, then paste with ⌘V. No Accessibility access or extra audio file required.")
                     .foregroundStyle(.secondary).font(.callout).fixedSize(horizontal:false,vertical:true)
                 Text("Uses local media paths, timestamps and durations across chats. No message text is queried.")
                     .foregroundStyle(.secondary).font(.callout).fixedSize(horizontal:false,vertical:true)
